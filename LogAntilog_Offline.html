@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logarithms & Antilogarithms</title>
+
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f3;
+    --accent: #c0392b;
+    --gold: #d4a017;
+    --teal: #16a085;
+    --soft: #f0ece0;
+    --border: #d5cfc0;
+    --log-blue: #2980b9;
+    --antilog-green: #27ae60;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 20px,
+      rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 21px
+    );
+  }
+  header h1 {
+    font-family: 'Georgia', 'Book Antiqua', Palatino, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    position: relative;
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    margin-top: .5rem;
+    opacity: .7;
+    font-size: 1rem;
+    position: relative;
+  }
+
+  /* ── Nav tabs ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--ink);
+    padding: 0 2rem .1px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: .7rem 1.6rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .tab:hover:not(.active) { color: rgba(255,255,255,.85); }
+
+  /* ── Section ── */
+  .section { display: none; max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+  .section.active { display: block; }
+
+  /* ── Cards ── */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-family: 'Georgia', 'Book Antiqua', Palatino, serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: .7rem;
+    font-weight: 700;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .2rem .6rem;
+    border-radius: 2px;
+  }
+  .badge.teal { background: var(--teal); }
+  .badge.gold { background: var(--gold); color: var(--ink); }
+  .badge.blue { background: var(--log-blue); }
+
+  /* ── Big Formula ── */
+  .formula-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 1.4rem 2rem;
+    text-align: center;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    letter-spacing: .05em;
+    line-height: 2;
+  }
+  .formula-box .highlight { color: var(--gold); font-weight: 600; }
+  .formula-box .blue { color: #74b9ff; }
+  .formula-box .green { color: #55efc4; }
+  .formula-box .red { color: #fab1a0; }
+
+  /* ── Rule grid ── */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .rule-item {
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.2rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .rule-item.teal { border-color: var(--teal); }
+  .rule-item.gold { border-color: var(--gold); }
+  .rule-item .rule-formula {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: .95rem;
+    font-weight: 600;
+    margin-bottom: .4rem;
+    color: var(--ink);
+  }
+  .rule-item p { font-size: .88rem; color: #555; }
+
+  /* ── Steps ── */
+  .steps { counter-reset: steps; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-top: .15rem;
+  }
+  .step-num.blue { background: var(--log-blue); }
+  .step-num.green { background: var(--antilog-green); }
+  .step-body strong { display: block; font-weight: 600; margin-bottom: .25rem; }
+
+  /* ── Worked Example ── */
+  .example-box {
+    background: #fff9f0;
+    border: 1px solid #f0d9a0;
+    border-radius: 4px;
+    padding: 1.4rem;
+    margin: 1rem 0;
+  }
+  .example-box .ex-label {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .6rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .example-box .ex-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #f0d9a0;
+  }
+  .ex-line {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: .92rem;
+    padding: .3rem 0;
+    border-bottom: 1px dashed #f0d9a0;
+    display: flex;
+    gap: 1rem;
+  }
+  .ex-line:last-child { border-bottom: none; }
+  .ex-key { color: #888; min-width: 160px; flex-shrink: 0; }
+  .ex-val { color: var(--ink); font-weight: 600; }
+  .ex-note { color: var(--teal); font-size: .82rem; }
+
+  /* ── Table Simulation ── */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: .8rem;
+    margin-top: 1rem;
+  }
+  .mini-table th {
+    background: var(--ink);
+    color: white;
+    padding: .5rem .6rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  .mini-table td {
+    padding: .45rem .6rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .mini-table tr:hover td { background: #fff0e0; }
+  .mini-table td.row-head {
+    background: var(--soft);
+    font-weight: 700;
+    text-align: left;
+  }
+  .mini-table .highlighted { background: #ffeaa0 !important; font-weight: 700; color: var(--accent); }
+  .mini-table .diff-highlighted { background: #d5f5e3 !important; font-weight: 700; color: var(--teal); }
+
+  /* ── Interactive Calculator ── */
+  .calc-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 600px) { .calc-wrap { grid-template-columns: 1fr; } }
+  .calc-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .calc-header {
+    padding: .8rem 1.2rem;
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .calc-header.log { background: var(--log-blue); color: white; }
+  .calc-header.antilog { background: var(--antilog-green); color: white; }
+  .calc-body { padding: 1.2rem; }
+  .calc-body label { font-size: .85rem; font-weight: 600; display: block; margin-bottom: .4rem; }
+  .calc-body input {
+    width: 100%;
+    padding: .6rem .8rem;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .calc-body input:focus { border-color: var(--log-blue); }
+  .calc-body input.antilog-in:focus { border-color: var(--antilog-green); }
+  .calc-btn {
+    width: 100%;
+    margin-top: .8rem;
+    padding: .6rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+    letter-spacing: .05em;
+    transition: opacity .2s;
+  }
+  .calc-btn:hover { opacity: .85; }
+  .calc-btn.log { background: var(--log-blue); color: white; }
+  .calc-btn.antilog { background: var(--antilog-green); color: white; }
+  .calc-result {
+    margin-top: .8rem;
+    background: var(--soft);
+    border-radius: 4px;
+    padding: .8rem 1rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: .85rem;
+    min-height: 60px;
+    white-space: pre-line;
+    line-height: 1.8;
+  }
+  .result-ans {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── Quiz ── */
+  .quiz-q {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .quiz-q .q-text {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  @media (max-width: 500px) { .options { grid-template-columns: 1fr; } }
+  .option {
+    padding: .6rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: .9rem;
+    transition: all .2s;
+    text-align: center;
+    background: var(--soft);
+  }
+  .option:hover { border-color: var(--ink); background: white; }
+  .option.correct { border-color: var(--antilog-green); background: #eafaf1; color: var(--antilog-green); font-weight: 700; }
+  .option.wrong { border-color: var(--accent); background: #fdedec; color: var(--accent); }
+  .option.disabled { pointer-events: none; opacity: .5; }
+  .q-feedback { margin-top: .8rem; font-size: .88rem; padding: .7rem 1rem; border-radius: 4px; display: none; }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: #eafaf1; color: var(--antilog-green); font-weight: 600; }
+  .q-feedback.no { background: #fdedec; color: var(--accent); font-weight: 600; }
+
+  /* ── Tips box ── */
+  .tip-box {
+    background: linear-gradient(135deg, #fff9f0, #fff);
+    border: 1px solid var(--gold);
+    border-left: 5px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    padding: 1rem 1.4rem;
+    margin: 1rem 0;
+    font-size: .92rem;
+  }
+  .tip-box strong { color: var(--gold); display: block; margin-bottom: .3rem; }
+
+  /* ── Char table ── */
+  .char-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    margin-top: 1rem;
+  }
+  .char-table th {
+    background: var(--ink);
+    color: var(--gold);
+    padding: .5rem .8rem;
+    text-align: left;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+  .char-table td {
+    padding: .45rem .8rem;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+  .char-table tr:nth-child(even) td { background: var(--soft); }
+  .char-table .pos { color: var(--log-blue); font-weight: 700; }
+  .char-table .neg { color: var(--accent); font-weight: 700; }
+
+  /* ── Progress bar ── */
+  .progress-wrap { background: var(--soft); height: 4px; margin-bottom: 2rem; border-radius: 2px; }
+  .progress-bar { height: 100%; background: var(--gold); border-radius: 2px; transition: width .4s; }
+
+  /* ── Scroll animations ── */
+  .fade-in { animation: fadeUp .5s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.8rem 0; }
+  p { margin-bottom: .8rem; }
+  p:last-child { margin-bottom: 0; }
+
+  .note { font-size: .85rem; color: #777; font-style: italic; }
+  .mono { font-family: 'Consolas', 'Courier New', monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Log<span>arithms</span> & Antilog<span>arithms</span></h1>
+  <p>NCERT Physics Lab Manual · Class XI · Chapter I Section 1.5</p>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('concept')">① Concept</div>
+  <div class="tab" onclick="showTab('characteristic')">② Characteristic</div>
+  <div class="tab" onclick="showTab('mantissa')">③ Mantissa</div>
+  <div class="tab" onclick="showTab('antilog')">④ Antilog</div>
+  <div class="tab" onclick="showTab('calculator')">⑤ Calculator</div>
+  <div class="tab" onclick="showTab('quiz')">⑥ Quiz</div>
+</div>
+
+<!-- ═══════════════════ TAB 1: CONCEPT ═══════════════════ -->
+<div class="section active fade-in" id="tab-concept">
+
+  <div class="card">
+    <div class="card-title"><span class="badge">Definition</span> What is a Logarithm?</div>
+    <p>The logarithm of a number tells you <strong>what power you must raise the base to, in order to get that number.</strong></p>
+    <div class="formula-box">
+      If &nbsp;<span class="highlight">a<sup>x</sup> = N</span>&nbsp; then &nbsp;<span class="highlight">log<sub>a</sub> N = x</span>
+      <br>
+      <span class="blue">"log base a of N equals x"</span>
+      <br><br>
+      <span class="note" style="font-size:.85rem;color:#aaa">Read as: "The power to which we raise <em>a</em> to get <em>N</em> is <em>x</em>"</span>
+    </div>
+    <div class="example-box">
+      <div class="ex-label">Example</div>
+      <div class="ex-line"><span class="ex-key">2⁴ = 16</span><span class="ex-val">→ log₂ 16 = 4</span></div>
+      <div class="ex-line"><span class="ex-key">10³ = 1000</span><span class="ex-val">→ log₁₀ 1000 = 3</span></div>
+      <div class="ex-line"><span class="ex-key">10¹ = 10</span><span class="ex-val">→ log 10 = 1</span></div>
+      <div class="ex-line"><span class="ex-key">10⁰ = 1</span><span class="ex-val">→ log 1 = 0</span></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 In Physics, we always use base 10 (common logarithm)</strong>
+      When you see "log" without a base written, it always means log₁₀.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge teal">Rules</span> The 3 Golden Rules of Logarithms</div>
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-formula">log(m × n) = log m + log n</div>
+        <p>Multiplication becomes Addition</p>
+      </div>
+      <div class="rule-item teal">
+        <div class="rule-formula">log(m ÷ n) = log m − log n</div>
+        <p>Division becomes Subtraction</p>
+      </div>
+      <div class="rule-item gold">
+        <div class="rule-formula">log(mⁿ) = n × log m</div>
+        <p>Powers come in front</p>
+      </div>
+    </div>
+    <hr class="divider">
+    <p><strong>Why use logs in the lab?</strong> Formulas like Young's Modulus involve multiplication and division of many quantities. Taking log on both sides converts multiplication → addition, making hand calculations much easier with log tables.</p>
+
+    <div class="example-box">
+      <div class="ex-label">Physics Example</div>
+      <div class="ex-line"><span class="ex-key">Y = MgL³ / (4bd³δ)</span><span class="ex-val">Complex formula</span></div>
+      <div class="ex-line"><span class="ex-key">log Y =</span><span class="ex-val">log M + log g + 3 log L − log 4 − log b − 3 log d − log δ</span></div>
+      <div class="ex-line"><span class="ex-key">Result</span><span class="ex-val">Simple additions & subtractions!</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge gold">Structure</span> A Logarithm Has Two Parts</div>
+    <div class="formula-box">
+      log 278.6 &nbsp;=&nbsp; <span class="red">2</span> &nbsp;.&nbsp; <span class="green">4449</span>
+      <br>
+      <span style="font-size:.8rem;color:#aaa">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="red">▲ Characteristic</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="green">▲ Mantissa</span>
+      </span>
+    </div>
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-formula">Characteristic (Red)</div>
+        <p>The whole number part (integer). Tells you where the decimal point is. Found by inspection — no table needed.</p>
+      </div>
+      <div class="rule-item teal">
+        <div class="rule-formula">Mantissa (Green)</div>
+        <p>The decimal part. Always positive. Found from the log table. Depends only on the digits, not their position.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ TAB 2: CHARACTERISTIC ═══════════════════ -->
+<div class="section fade-in" id="tab-characteristic">
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">Rule</span> How to Find the Characteristic</div>
+    <p>The characteristic depends on where the decimal point is, and you find it <strong>without using any table.</strong></p>
+    <hr class="divider">
+    <div class="step">
+      <div class="step-num blue">A</div>
+      <div class="step-body">
+        <strong>For numbers ≥ 1 (decimal on the right)</strong>
+        Characteristic = (number of digits to the left of decimal point) − 1
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--accent)">B</div>
+      <div class="step-body">
+        <strong>For numbers &lt; 1 (decimal on the left, like 0.00234)</strong>
+        Characteristic is negative = −(number of zeros after decimal point, including the one before first significant digit)
+        <br><span class="note">Written as <span class="mono">1̄</span>, <span class="mono">2̄</span>, <span class="mono">3̄</span> (bar notation) — never as –1, –2</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">Table</span> Characteristic at a Glance</div>
+    <table class="char-table">
+      <thead>
+        <tr><th>Number</th><th>Digits left of decimal</th><th>Characteristic</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>430700</td><td>6</td><td class="pos">5</td><td>6 − 1 = 5</td></tr>
+        <tr><td>4307</td><td>4</td><td class="pos">3</td><td>4 − 1 = 3</td></tr>
+        <tr><td>43.07</td><td>2</td><td class="pos">1</td><td>2 − 1 = 1</td></tr>
+        <tr><td>4.307</td><td>1</td><td class="pos">0</td><td>1 − 1 = 0</td></tr>
+        <tr><td>0.4307</td><td>0</td><td class="neg">1̄ (–1)</td><td>1 zero after decimal</td></tr>
+        <tr><td>0.04307</td><td>0</td><td class="neg">2̄ (–2)</td><td>2 zeros after decimal</td></tr>
+        <tr><td>0.0004307</td><td>0</td><td class="neg">4̄ (–4)</td><td>4 zeros after decimal</td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box" style="margin-top:1.2rem">
+      <strong>🔑 Key Insight</strong>
+      The mantissa is the SAME for 430700, 4307, 43.07, 4.307, 0.4307... because they all have the same digits (4307) in the same order. Only the characteristic changes!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge gold">Practice</span> Find the Characteristic</div>
+    <p>Click the correct characteristic for each number:</p>
+    <div id="char-practice"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ TAB 3: MANTISSA ═══════════════════ -->
+<div class="section fade-in" id="tab-mantissa">
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">Step-by-Step</span> How to Find the Mantissa</div>
+    <p>The mantissa is found from the <strong>log table</strong>. It depends only on the first 4 significant digits.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num blue">1</div>
+        <div class="step-body">
+          <strong>Identify the first 4 significant digits (ignore decimal position)</strong>
+          Example: For 278.6 → digits are 2, 7, 8, 6
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">2</div>
+        <div class="step-body">
+          <strong>Go to the log table. Find the row for first 2 digits</strong>
+          Look down the leftmost column. Find row <span class="mono">27</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">3</div>
+        <div class="step-body">
+          <strong>Move across to the column for the 3rd digit</strong>
+          Scan across row 27 to column <span class="mono">8</span> → you find <span class="mono">4440</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">4</div>
+        <div class="step-body">
+          <strong>Add the mean difference for the 4th digit</strong>
+          In the difference columns (right side), find column <span class="mono">6</span> → value is <span class="mono">9</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">5</div>
+        <div class="step-body">
+          <strong>Add: Mantissa = 4440 + 9 = 4449 → 0.4449</strong>
+          Combine with characteristic: log 278.6 = <span class="mono">2.4449</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge gold">Worked Example</span> log 278.6</div>
+    <div class="example-box">
+      <div class="ex-label">Full Worked Solution</div>
+      <div class="ex-line"><span class="ex-key">Number:</span><span class="ex-val">278.6</span></div>
+      <div class="ex-line"><span class="ex-key">Step 1 — Characteristic:</span><span class="ex-val">3 digits left of decimal → 3−1 = <strong>2</strong></span></div>
+      <div class="ex-line"><span class="ex-key">Step 2 — First 2 digits:</span><span class="ex-val">27 → find row 27 in table</span></div>
+      <div class="ex-line"><span class="ex-key">Step 3 — 3rd digit (8):</span><span class="ex-val">Column 8 → read 4440</span></div>
+      <div class="ex-line"><span class="ex-key">Step 4 — 4th digit (6):</span><span class="ex-val">Mean diff col 6 → add 9</span></div>
+      <div class="ex-line"><span class="ex-key">Step 5 — Mantissa:</span><span class="ex-val">4440 + 9 = 4449 → 0.4449</span></div>
+      <div class="ex-line"><span class="ex-key">Final Answer:</span><span class="ex-val" style="color:var(--accent); font-size:1.05rem">log 278.6 = 2.4449</span></div>
+    </div>
+
+    <!-- Mini log table simulation -->
+    <p style="margin-top:1rem; font-weight:600; font-size:.9rem">Simulated Log Table (rows 27–28)</p>
+    <div style="overflow-x:auto">
+    <table class="mini-table">
+      <thead>
+        <tr>
+          <th>N</th>
+          <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th>
+          <th style="background:#c0392b">5</th>
+          <th style="background:#c0392b">6</th>
+          <th style="background:#c0392b">7</th>
+          <th style="background:#c0392b">8</th>
+          <th style="background:#c0392b">9</th>
+          <th style="background:#16a085">1</th>
+          <th style="background:#16a085">2</th>
+          <th style="background:#16a085">3</th>
+          <th style="background:#16a085">4</th>
+          <th style="background:#16a085">5</th>
+          <th style="background:#16a085">6</th>
+          <th style="background:#16a085">7</th>
+          <th style="background:#16a085">8</th>
+          <th style="background:#16a085">9</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-head">27</td>
+          <td>4314</td><td>4330</td><td>4346</td><td>4362</td><td>4378</td>
+          <td>4393</td><td>4409</td><td>4425</td><td class="highlighted">4440</td><td>4456</td>
+          <td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td class="diff-highlighted">9</td><td>11</td><td>13</td><td>14</td>
+        </tr>
+        <tr>
+          <td class="row-head">28</td>
+          <td>4472</td><td>4487</td><td>4502</td><td>4518</td><td>4533</td>
+          <td>4548</td><td>4564</td><td>4579</td><td>4594</td><td>4609</td>
+          <td>2</td><td>3</td><td>5</td><td>6</td><td>8</td><td>9</td><td>11</td><td>12</td><td>14</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:.6rem">Yellow = main table value (4440) · Green = mean difference (+9) · Answer: 4440+9 = 4449</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">More Examples</span></div>
+    <div class="example-box">
+      <div class="ex-label">log 278600</div>
+      <div class="ex-line"><span class="ex-key">Characteristic:</span><span class="ex-val">6 digits → 5</span></div>
+      <div class="ex-line"><span class="ex-key">Mantissa (same digits 2786):</span><span class="ex-val">0.4449</span></div>
+      <div class="ex-line"><span class="ex-key">Answer:</span><span class="ex-val" style="color:var(--accent)">log 278600 = 5.4449</span></div>
+    </div>
+    <div class="example-box" style="margin-top:.8rem">
+      <div class="ex-label">log 0.00278633</div>
+      <div class="ex-line"><span class="ex-key">Characteristic:</span><span class="ex-val">2 zeros after decimal → 3̄</span></div>
+      <div class="ex-line"><span class="ex-key">Mantissa (use 2786, ignore 33):</span><span class="ex-val">0.4449</span></div>
+      <div class="ex-line"><span class="ex-key">Answer:</span><span class="ex-val" style="color:var(--accent)">log 0.00278633 = 3̄.4449</span></div>
+    </div>
+    <div class="tip-box">
+      <strong>⚠️ Rounding Rule</strong>
+      If the number has more than 4 significant digits, round to 4 before finding the mantissa. If 5th digit ≥ 5, round up the 4th digit.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ TAB 4: ANTILOG ═══════════════════ -->
+<div class="section fade-in" id="tab-antilog">
+
+  <div class="card">
+    <div class="card-title"><span class="badge teal">Definition</span> What is Antilogarithm?</div>
+    <p>Antilog is the <strong>reverse of log</strong>. If log N = x, then antilog x = N.</p>
+    <div class="formula-box">
+      If &nbsp;<span class="green">log N = x</span>&nbsp; then &nbsp;<span class="highlight">antilog x = N</span>
+      <br><br>
+      Example: log 2 = 0.3010 &nbsp;→&nbsp; <span class="green">antilog 0.3010 = 2</span>
+    </div>
+    <p>In practice, after finding log Y in a physics calculation, you take the antilog to get the actual value of Y.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge teal">Step-by-Step</span> How to Find Antilog</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num green">1</div>
+        <div class="step-body">
+          <strong>Separate the characteristic and mantissa</strong>
+          For antilog 1.8088 → characteristic = 1, mantissa = 0.8088
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">2</div>
+        <div class="step-body">
+          <strong>Use only the mantissa to look up the antilog table</strong>
+          Find row for first 2 decimal digits: look up row <span class="mono">.80</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">3</div>
+        <div class="step-body">
+          <strong>Move across to column for 3rd decimal digit</strong>
+          Column <span class="mono">8</span> → find value <span class="mono">6427</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">4</div>
+        <div class="step-body">
+          <strong>Add the mean difference for 4th decimal digit</strong>
+          Column <span class="mono">8</span> in mean differences → <span class="mono">12</span>. Add: 6427 + 12 = <span class="mono">6439</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">5</div>
+        <div class="step-body">
+          <strong>Use the characteristic to place the decimal point</strong>
+          Characteristic = 1 → number of digits before decimal = 1 + 1 = 2
+          <br>So 6439 becomes <span class="mono">64.39</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge gold">Placing the Decimal</span> The Key Rule</div>
+    <table class="char-table">
+      <thead>
+        <tr><th>Characteristic</th><th>Digits before decimal</th><th>Example result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos">0</td><td>0+1 = 1</td><td>X.XXX</td></tr>
+        <tr><td class="pos">1</td><td>1+1 = 2</td><td>XX.XX</td></tr>
+        <tr><td class="pos">2</td><td>2+1 = 3</td><td>XXX.X</td></tr>
+        <tr><td class="pos">3</td><td>3+1 = 4</td><td>XXXX.</td></tr>
+        <tr><td class="neg">1̄ (–1)</td><td>0</td><td>0.XXXX</td></tr>
+        <tr><td class="neg">2̄ (–2)</td><td>0 with 1 leading zero</td><td>0.0XXXX</td></tr>
+        <tr><td class="neg">3̄ (–3)</td><td>0 with 2 leading zeros</td><td>0.00XXXX</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example-box" style="margin-top:1rem">
+      <div class="ex-label">Worked Examples</div>
+      <div class="ex-line"><span class="ex-key">antilog 1.8088</span><span class="ex-val">6439 → char=1 → 64.39</span></div>
+      <div class="ex-line"><span class="ex-key">antilog 2̄.8088</span><span class="ex-val">6439 → char=2̄ → 0.06439</span></div>
+      <div class="ex-line"><span class="ex-key">antilog 3.8088</span><span class="ex-val">6439 → char=3 → 6439.</span></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Remember</strong>
+      The antilog table works exactly like the log table — same row/column lookup. The only difference is what table you open, and how you use the characteristic at the end.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ TAB 5: CALCULATOR ═══════════════════ -->
+<div class="section fade-in" id="tab-calculator">
+
+  <div class="card">
+    <div class="card-title"><span class="badge blue">Live</span> Log & Antilog Calculator with Steps</div>
+    <p>Enter a number and see the full step-by-step solution — exactly as you'd do it with tables.</p>
+    <div class="calc-wrap">
+      <div class="calc-panel">
+        <div class="calc-header log">📋 LOG Calculator</div>
+        <div class="calc-body">
+          <label>Enter a positive number:</label>
+          <input type="number" id="log-input" placeholder="e.g. 278.6" step="any" min="0.000001">
+          <button class="calc-btn log" onclick="calcLog()">Find log →</button>
+          <div class="calc-result" id="log-result">Result will appear here...</div>
+        </div>
+      </div>
+      <div class="calc-panel">
+        <div class="calc-header antilog">🔄 ANTILOG Calculator</div>
+        <div class="calc-body">
+          <label>Enter a log value (e.g. 2.4449):</label>
+          <input type="number" id="antilog-input" class="antilog-in" placeholder="e.g. 2.4449" step="any">
+          <button class="calc-btn antilog" onclick="calcAntilog()">Find antilog →</button>
+          <div class="calc-result" id="antilog-result">Result will appear here...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge gold">Physics</span> Young's Modulus Error Calculation</div>
+    <p>This is the exact example from Section I.1.4 of the NCERT manual. Watch how logs simplify the formula.</p>
+    <div class="example-box">
+      <div class="ex-label">Formula: Y = MgL³ / (4bd³δ)</div>
+      <div class="ex-line"><span class="ex-key">log Y =</span><span class="ex-val">log M + log g + 3 log L − log 4 − log b − 3 log d − log δ</span></div>
+    </div>
+    <button class="calc-btn log" style="max-width:300px; margin-top:.5rem" onclick="showYoungCalc()">Show step-by-step →</button>
+    <div id="young-calc" style="display:none; margin-top:1rem"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ TAB 6: QUIZ ═══════════════════ -->
+<div class="section fade-in" id="tab-quiz">
+
+  <div class="card">
+    <div class="card-title"><span class="badge">Test Yourself</span> Log & Antilog Quiz</div>
+    <p>Answer all questions. Immediate feedback is given after each answer.</p>
+    <div class="progress-wrap"><div class="progress-bar" id="quiz-progress" style="width:0%"></div></div>
+    <div id="quiz-container"></div>
+    <div id="quiz-score" style="display:none; text-align:center; padding:1.5rem; background:var(--soft); border-radius:4px; margin-top:1rem"></div>
+    <button id="quiz-reset" style="display:none" class="calc-btn log" onclick="initQuiz()">Try Again</button>
+  </div>
+
+</div>
+
+<script>
+// ─── Tab navigation ───
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── Characteristic Practice ───
+const charPractice = [
+  { num: "5670", opts: ["3", "4", "5", "2"], ans: "3" },
+  { num: "0.0567", opts: ["2̄", "1̄", "3̄", "2"], ans: "2̄" },
+  { num: "1.234", opts: ["0", "1", "−1", "2"], ans: "0" },
+  { num: "0.00045", opts: ["3̄", "4̄", "2̄", "3"], ans: "4̄" },
+];
+const cp = document.getElementById('char-practice');
+charPractice.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.style.cssText = 'background:var(--soft);padding:1rem;border-radius:4px;margin-bottom:.8rem';
+  div.innerHTML = `<p style="font-weight:600;margin-bottom:.6rem;font-family:'JetBrains Mono',monospace">Characteristic of: ${q.num}</p>
+  <div class="options">
+    ${q.opts.map(o => `<div class="option" onclick="checkChar(this,'${o}','${q.ans}')">${o}</div>`).join('')}
+  </div>
+  <div class="q-feedback" id="cf-${i}"></div>`;
+  cp.appendChild(div);
+  div.querySelectorAll('.option').forEach(opt => {
+    opt.dataset.qi = i;
+  });
+});
+function checkChar(el, chosen, correct) {
+  const parent = el.closest('div[style]');
+  parent.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+  const fb = parent.querySelector('.q-feedback');
+  if (chosen === correct) {
+    el.classList.add('correct');
+    fb.textContent = '✅ Correct!';
+    fb.className = 'q-feedback show ok';
+  } else {
+    el.classList.add('wrong');
+    parent.querySelectorAll('.option').forEach(o => { if (o.textContent === correct) o.classList.add('correct'); });
+    fb.textContent = `❌ The correct answer is ${correct}`;
+    fb.className = 'q-feedback show no';
+  }
+}
+
+// ─── Log Calculator ───
+function calcLog() {
+  const val = parseFloat(document.getElementById('log-input').value);
+  const res = document.getElementById('log-result');
+  if (!val || val <= 0) { res.textContent = '⚠️ Enter a valid positive number.'; return; }
+
+  const logVal = Math.log10(val);
+  const characteristic = Math.floor(logVal);
+  const mantissa = logVal - characteristic;
+
+  // Digit breakdown
+  const digits = val.toFixed(20).replace('.','').replace(/^0+/,'').substring(0,4);
+  const d1 = digits[0] || '0';
+  const d2 = digits[1] || '0';
+  const d3 = digits[2] || '0';
+  const d4 = digits[3] || '0';
+
+  let charExplain = '';
+  if (val >= 1) {
+    const intPart = Math.floor(val).toString().length;
+    charExplain = `${intPart} digit(s) left of decimal → ${intPart}−1 = ${characteristic}`;
+  } else {
+    const zeros = -characteristic - 1;
+    charExplain = `${zeros + 1} zero(s) after decimal → characteristic = ${characteristic} (written as ${'‾'.repeat(1)}${Math.abs(characteristic)})`;
+  }
+
+  res.innerHTML = `<span style="color:#888;font-size:.8rem">STEP 1 — Characteristic</span>
+${charExplain}
+→ Characteristic = <strong>${characteristic}</strong>
+
+<span style="color:#888;font-size:.8rem">STEP 2 — Mantissa (from log table)</span>
+First 4 significant digits: ${d1}, ${d2}, ${d3}, ${d4}
+Row in table: ${d1}${d2}
+Column for 3rd digit: ${d3}
+Mean difference for 4th digit: ${d4}
+→ Mantissa ≈ <strong>${mantissa.toFixed(4)}</strong>
+
+<span style="color:#888;font-size:.8rem">FINAL ANSWER</span>
+<span class="result-ans">log ${val} = ${logVal.toFixed(4)}</span>`;
+}
+
+// ─── Antilog Calculator ───
+function calcAntilog() {
+  const val = parseFloat(document.getElementById('antilog-input').value);
+  const res = document.getElementById('antilog-result');
+  if (isNaN(val)) { res.textContent = '⚠️ Enter a valid number.'; return; }
+
+  const characteristic = Math.floor(val);
+  const mantissa = parseFloat((val - characteristic).toFixed(4));
+  const answer = Math.pow(10, val);
+  const digitsInResult = characteristic >= 0 ? characteristic + 1 : 0;
+
+  res.innerHTML = `<span style="color:#888;font-size:.8rem">STEP 1 — Identify parts</span>
+Characteristic = ${characteristic}
+Mantissa = ${mantissa.toFixed(4)}
+
+<span style="color:#888;font-size:.8rem">STEP 2 — Look up antilog table</span>
+Use mantissa ${mantissa.toFixed(4)} in antilog table
+(Find row for .${mantissa.toFixed(4).split('.')[1].substring(0,2)}, column for 3rd digit, add mean diff for 4th)
+
+<span style="color:#888;font-size:.8rem">STEP 3 — Place decimal</span>
+Characteristic = ${characteristic} → ${characteristic >= 0 ? `${digitsInResult} digit(s) before decimal` : `0. with ${Math.abs(characteristic)-1} leading zero(s)`}
+
+<span style="color:#888;font-size:.8rem">FINAL ANSWER</span>
+<span class="result-ans">antilog ${val} = ${answer.toPrecision(4)}</span>`;
+}
+
+// ─── Young's Modulus ───
+function showYoungCalc() {
+  const div = document.getElementById('young-calc');
+  div.style.display = 'block';
+  const M=1, g=9.8, L=1, b=0.05, d=0.002, delta=0.005;
+  const logM = Math.log10(M).toFixed(4);
+  const logg = Math.log10(g).toFixed(4);
+  const logL = Math.log10(L).toFixed(4);
+  const log4 = Math.log10(4).toFixed(4);
+  const logb = Math.log10(b).toFixed(4);
+  const logd = Math.log10(d).toFixed(4);
+  const logdelta = Math.log10(delta).toFixed(4);
+  const Y = (M*g*Math.pow(L,3))/(4*b*Math.pow(d,3)*delta);
+  const logY = Math.log10(Y).toFixed(4);
+  div.innerHTML = `<div class="example-box">
+  <div class="ex-label">Given Values: M=1kg, g=9.8, L=1m, b=0.05m, d=0.002m, δ=0.005m</div>
+  <div class="ex-line"><span class="ex-key">log M = log 1</span><span class="ex-val">${logM}</span></div>
+  <div class="ex-line"><span class="ex-key">log g = log 9.8</span><span class="ex-val">${logg}</span></div>
+  <div class="ex-line"><span class="ex-key">3 × log L = 3 × log 1</span><span class="ex-val">${(3*parseFloat(logL)).toFixed(4)}</span></div>
+  <div class="ex-line"><span class="ex-key">− log 4</span><span class="ex-val">−${log4}</span></div>
+  <div class="ex-line"><span class="ex-key">− log b = − log 0.05</span><span class="ex-val">−(${logb})</span></div>
+  <div class="ex-line"><span class="ex-key">− 3 × log d = − 3 × log 0.002</span><span class="ex-val">−3×(${logd})</span></div>
+  <div class="ex-line"><span class="ex-key">− log δ = − log 0.005</span><span class="ex-val">−(${logdelta})</span></div>
+  <div class="ex-line" style="border-top:2px solid var(--gold); margin-top:.5rem; padding-top:.5rem">
+    <span class="ex-key">log Y =</span><span class="ex-val" style="color:var(--accent); font-size:1.05rem">${logY}</span>
+  </div>
+  <div class="ex-line">
+    <span class="ex-key">Y = antilog ${logY}</span><span class="ex-val" style="color:var(--teal); font-size:1.05rem">≈ ${Y.toExponential(3)} N/m²</span>
+  </div>
+  </div>`;
+}
+
+// ─── Quiz ───
+const quizData = [
+  { q: "What is the characteristic of log 4307?", opts: ["2", "3", "4", "5"], ans: "3" },
+  { q: "What is the characteristic of log 0.04307?", opts: ["2̄", "1̄", "3̄", "2"], ans: "2̄" },
+  { q: "The mantissa of log 2786 is the same as the mantissa of log 278.6", opts: ["True", "False"], ans: "True" },
+  { q: "log(m × n) = ?", opts: ["log m × log n", "log m + log n", "log m − log n", "log(m+n)"], ans: "log m + log n" },
+  { q: "If log Y = 2.4449, then Y ≈ ?", opts: ["244.49", "27.86", "278.6", "2786"], ans: "278.6" },
+  { q: "The mantissa is always:", opts: ["Negative", "Positive", "Can be either", "Zero"], ans: "Positive" },
+  { q: "antilog 1.8088 = 64.39. What is antilog 2̄.8088?", opts: ["640.39", "6.439", "0.06439", "0.6439"], ans: "0.06439" },
+  { q: "log(mⁿ) = ?", opts: ["n + log m", "n × log m", "log(n × m)", "log m / n"], ans: "n × log m" },
+  { q: "What is the characteristic of log 1.234?", opts: ["1", "−1", "0", "2"], ans: "0" },
+  { q: "In log 278.6 = 2.4449, which part is found using the log table?", opts: ["2", "0.4449", "Both", "Neither"], ans: "0.4449" },
+];
+
+let qScore = 0, qTotal = 0;
+function initQuiz() {
+  qScore = 0; qTotal = 0;
+  document.getElementById('quiz-progress').style.width = '0%';
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('quiz-reset').style.display = 'none';
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const shuffled = [...quizData].sort(() => Math.random() - 0.5).slice(0, 7);
+  shuffled.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = `q-${i}`;
+    div.innerHTML = `<div class="q-text">Q${i+1}. ${q.q}</div>
+    <div class="options">
+      ${q.opts.map(o => `<div class="option" onclick="checkQuiz(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}',${i})">${o}</div>`).join('')}
+    </div>
+    <div class="q-feedback" id="qf-${i}"></div>`;
+    container.appendChild(div);
+  });
+}
+function checkQuiz(el, chosen, correct, qi) {
+  const qDiv = document.getElementById(`q-${qi}`);
+  qDiv.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+  const fb = document.getElementById(`qf-${qi}`);
+  if (chosen === correct) {
+    el.classList.add('correct');
+    fb.textContent = '✅ Correct!';
+    fb.className = 'q-feedback show ok';
+    qScore++;
+  } else {
+    el.classList.add('wrong');
+    qDiv.querySelectorAll('.option').forEach(o => { if (o.textContent === correct) o.classList.add('correct'); });
+    fb.textContent = `❌ Correct answer: ${correct}`;
+    fb.className = 'q-feedback show no';
+  }
+  qTotal++;
+  const total = document.querySelectorAll('.quiz-q').length;
+  document.getElementById('quiz-progress').style.width = `${(qTotal / total) * 100}%`;
+  if (qTotal === total) {
+    setTimeout(() => {
+      const scoreDiv = document.getElementById('quiz-score');
+      const pct = Math.round((qScore / total) * 100);
+      const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '📚';
+      scoreDiv.innerHTML = `<p style="font-size:2rem">${emoji}</p>
+      <p style="font-size:1.4rem;font-weight:700;font-family:'Playfair Display',serif">Score: ${qScore}/${total} (${pct}%)</p>
+      <p style="color:#666;margin-top:.5rem">${pct>=80?'Excellent! You have mastered logs and antilogs.':pct>=50?'Good effort! Review the mantissa section again.':'Keep practicing! Go back through Tabs 2 and 3.'}</p>`;
+      scoreDiv.style.display = 'block';
+      document.getElementById('quiz-reset').style.display = 'block';
+    }, 300);
+  }
+}
+initQuiz();
+</script>
+</body>
+</html>
